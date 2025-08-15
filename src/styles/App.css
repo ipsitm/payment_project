@@ -1,0 +1,313 @@
+/* ===== Corporate Banking Portal Theme (SC Bank inspired) ===== */
+:root {
+  --teal: #00A884;
+  --blue: #0066CC;
+  --navy: #0B2A3A;
+  --slate: #EEF3F7;
+  --slate-2: #DFE8F0;
+  --error: #D64545;
+  --warn: #F59E0B;
+  --success: #16A34A;
+  --text: #0B2A3A;
+  --white: #FFFFFF;
+}
+
+/* ===== Base ===== */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  background: linear-gradient(120deg, var(--navy), var(--blue));
+  color: var(--text);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(255,255,255,0.2) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: move-bg 20s linear infinite;
+  z-index: 0;
+}
+@keyframes move-bg {
+  from { background-position: 0 0; }
+  to { background-position: 40px 40px; }
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  display: flex;
+  align-items: center;
+  height: 64px;
+  padding: 0 1.5rem;
+  color: var(--white);
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1050;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  backdrop-filter: saturate(180%) blur(12px);
+  background: linear-gradient(
+    135deg,
+    rgba(11, 42, 58, 0.95) 0%,
+    rgba(0, 102, 204, 0.85) 50%,
+    rgba(0, 168, 132, 0.85) 100%
+  );
+  transition: background-color 0.3s ease;
+}
+.navbar-hamburger {
+  background: none;
+  border: none;
+  margin-right: 0.5rem;
+  cursor: pointer;
+}
+.navbar-hamburger svg rect {
+  fill: var(--white);
+  transition: fill 0.3s ease;
+}
+.navbar-hamburger:hover svg rect {
+  fill: var(--teal);
+}
+.navbar-logo {
+  display: flex;
+  align-items: center;
+}
+.logo-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--white);
+  margin-right: 0.5rem;
+  box-shadow: 0 0 12px var(--teal);
+  transition: box-shadow 0.3s ease;
+}
+.navbar-logo:hover .logo-circle {
+  box-shadow: 0 0 20px var(--blue);
+}
+.app-name { font-weight: bold; }
+.navbar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+.navbar-actions input[type="search"] {
+  background-color: var(--slate);
+  border: none;
+  padding: 6px 12px;
+  border-radius: 20px;
+  width: 180px;
+  transition: width 0.4s ease;
+  color: var(--navy);
+}
+.navbar-actions input[type="search"]:focus {
+  outline: none;
+  width: 240px;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+  position: fixed;
+  top: 0; bottom: 0; left: -250px;
+  width: 250px;
+  background: var(--navy);
+  color: var(--white);
+  overflow-y: auto;
+  transition: left 0.3s ease;
+  z-index: 1001;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.3);
+}
+.sidebar.open { left:0; }
+.sidebar-header {
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+}
+.sidebar-close { background:none; border:none; color:#fff; font-size:1.5rem; cursor:pointer; }
+.sidebar ul { list-style:none; margin:0; padding:0; }
+.sidebar li a {
+  display:flex; align-items:center;
+  padding:0.5rem 1rem;
+  color:#fff; text-decoration:none;
+  border-left: 4px solid transparent;
+  transition: background 0.3s, border-color 0.3s;
+}
+.sidebar li a.active, .sidebar li a:hover {
+  background-color: rgba(0, 168, 132, 0.9);
+  border-left-color: var(--teal);
+}
+.sidebar li a svg {
+  fill: var(--slate);
+  transition: fill 0.3s ease;
+}
+.sidebar li a.active svg, .sidebar li a:hover svg {
+  fill: var(--white);
+}
+.sidebar .label { margin-left:0.5rem; }
+.sidebar-backdrop { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.3); }
+.sidebar.open + .sidebar-backdrop { display:block; }
+
+/* ===== Page Wrapper ===== */
+.page { padding: 5rem 1rem 2rem 1rem; position:relative; z-index:1; }
+.page h1 { margin-top:0; }
+
+/* ===== Card ===== */
+.card {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* ===== Table / DataTable ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  font-size: 0.9rem;
+}
+th, td {
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--slate-2);
+  text-align: left;
+}
+th {
+  cursor: pointer;
+  background: var(--slate);
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  user-select: none;
+}
+tbody tr:hover {
+  background-color: var(--slate-2);
+  cursor: pointer;
+}
+.datatable-search {
+  margin-bottom: 0.5rem;
+  padding: 0.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--slate-2);
+}
+
+/* ===== Buttons ===== */
+button {
+  background: var(--blue);
+  color: var(--white);
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(0, 168, 132, 0.3);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+button:hover:not(:disabled) {
+  background-color: var(--teal);
+  box-shadow: 0 4px 12px rgba(0, 168, 132, 0.6);
+}
+button[disabled] {
+  cursor: not-allowed;
+  background-color: var(--slate-2);
+  box-shadow: none;
+  color: #999;
+}
+
+/* ===== Badges ===== */
+.badge {
+  font-weight: 700;
+  padding: 0.3em 0.7em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 12px;
+  color: var(--white);
+  display: inline-block;
+}
+.badge-secondary { background: gray; }
+.badge-primary { background: var(--blue); }
+.badge-info { background: skyblue; color: var(--navy); }
+.badge-warn { background: var(--warn); }
+.badge-success { background: var(--success); }
+.badge-danger { background: var(--error); }
+.pulse { animation: pulse 1s infinite; }
+@keyframes pulse { 0%, 100%{ opacity:1 } 50%{ opacity:0.5 } }
+
+/* ===== Alerts ===== */
+.alert { padding: 0.5rem; border-radius: 8px; margin-bottom: 0.5rem; }
+.alert-info { background: lightblue; }
+.alert-danger { background: var(--error); color: var(--white); }
+.alert-success { background: var(--success); color: var(--white); }
+.alert-warn { background: var(--warn); }
+
+/* ===== Loader ===== */
+.loader-shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e4e4e4 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  height: 1rem;
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ===== Stepper ===== */
+.stepper { display:flex; align-items:center; margin-bottom:1rem; }
+.step { display:flex; align-items:center; position:relative; }
+.step .circle {
+  width:28px; height:28px; border-radius:50%;
+  background: var(--slate-2);
+  display:flex; align-items:center; justify-content:center;
+}
+.step.active .circle { background: var(--teal); color:#fff; }
+.step .label { margin: 0 0.5rem; }
+.step .line { flex:1; height:2px; background: var(--slate-2); }
+
+/* ===== Timeline ===== */
+.timeline { border-left:2px solid var(--slate-2); margin-left:1rem; }
+.timeline-event { margin:1rem 0; padding-left:1rem; position:relative; }
+.timeline-event .dot {
+  width:12px; height:12px; border-radius:50%;
+  background: var(--teal);
+  position:absolute; left:-7px; top:4px;
+}
+
+/* ===== Forms ===== */
+.form-field { margin-bottom:0.5rem; }
+.form-field label { display:block; margin-bottom:0.2rem; }
+.form-field input, .form-field select, .form-field textarea {
+  width:100%; padding:10px 14px; font-size:1rem;
+  border:1.5px solid var(--slate-2);
+  border-radius:12px;
+  transition: border-color 0.3s ease;
+}
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+  outline:none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 2px rgba(0, 168, 132, 0.25);
+}
+.form-field .hint { font-size:0.8rem; color:gray; }
+.form-field .error { font-size:0.8rem; color: var(--error); }
+
+/* ===== Login Page ===== */
+.login-screen {
+  display:flex; justify-content:center; align-items:center;
+  height:100vh; color:#fff;
+}
+.login-card {
+  background:rgba(255,255,255,0.1);
+  padding:2rem;
+  border-radius:14px;
+  backdrop-filter: blur(6px);
+  display:flex; flex-direction:column;
+  gap:0.5rem;
+}
+.login-card input { padding:0.4rem; border-radius:8px; border:none; }
+
+/* ===== Responsive ===== */
+@media (max-width:768px) {
+  .sidebar { width:200px; }
+  th, td { font-size:0.85rem; }
+}
